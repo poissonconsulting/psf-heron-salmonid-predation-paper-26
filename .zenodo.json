@@ -1,0 +1,15 @@
+{
+  "title": "Analysis code and data for estimating Great Blue Heron predation on juvenile salmonids",
+  "description": "Analysis code and data for estimating Great Blue Heron predation rates on tagged juvenile salmonids from tag detections at four heron rookeries on Vancouver Island, British Columbia: Victoria Beacon Hill Park, Cowichan Estuary, Nanaimo Estuary, and Deep Bay. A Cormack-Jolly-Seber model is fitted to repeat scans of each rookery to estimate the annual persistence of tags and the probability that a tag present at a rookery is detected on a visit. The detection estimates are used to correct the number of tags in each released cohort that were detected at each rookery, and a multinomial model estimates the predation rate by origin, tagging period, day of year, year, species, river system, and distance between the river mouth and the rookery. All models are Bayesian and are fitted in Stan through the embr and smbr2 R packages.",
+  "upload_type": "software",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {"name": "Hill, Nicole", "affiliation": "Poisson Consulting Ltd.", "orcid": "0000-0002-7623-2153"}
+  ],
+  "contributors": [
+    {"name": "Pacific Salmon Foundation", "type": "RightsHolder"}
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/poissonconsulting/psf-heron-salmonid-predation-paper-26", "relation": "isVersionOf", "scheme": "url"}
+  ]
+}
