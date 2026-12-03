@@ -14,11 +14,14 @@ for (loc in locations) {
   analysis <- sbf_load_object("analysis")
   data <- data_set(analysis)
 
+  # bRecaptureDate[t] is the detection effect at visit t + 1. Detection at the
+  # first visit is not estimable so it is assigned the typical date effect (0).
   analysis$model <- update_model(
     analysis$model,
     new_expr = "
     for (i in 1:nObs) {
-      logit(eRecapture[i]) <- bRecapture + bRecaptureDate[date[i]] + 
+      logit(eRecapture[i]) <- bRecapture +
+          bRecaptureDate[max(date[i] - 1, 1)] * (date[i] > 1) +
           bRecaptureIndividual[individual[i]]
       eSurvival[i] <- bAnnualSurvival^years_between_visits[i]
       prediction[i] <- 1 - (eRecapture[i] * eSurvival[i])
@@ -74,28 +77,11 @@ for (loc in locations) {
     ) %>% 
     left_join(visit_data, join_by(date))
 
-  preds_date <-
-    preds %>% 
-    mcmc_derive_data(analysis, new_data = .) %>% 
-    group_by(release_date) %>% 
-    summarize(.fun = \(x) prod(x, na.rm = TRUE))
-
-  preds_last_scan <- 
-    preds %>% 
-    filter(date == as.character(last_scan_date)) %>% 
-    select(-date) %>% 
-    cross_join(xnew_data(data) %>% select(date)) %>% 
-    mcmc_derive_data(analysis, new_data = .)
-
-  preds_location <- 
-    combine_samples(
-      preds_last_scan,
-      preds_date,
-      fun = \(x) prod(x, na.rm = TRUE),
-      join_by(release_date)
-    ) %>% 
-    group_by(release_date) %>% 
-    summarise(.fun = \(x) 1 - x)
+  preds_location <-
+    preds %>%
+    mcmc_derive_data(analysis, new_data = .) %>%
+    group_by(release_date) %>%
+    summarize(.fun = \(x) 1 - prod(x))
 
   loc_short <- case_when(
     loc == "Cowichan Estuary" ~ "cowichan",
