@@ -142,7 +142,7 @@ gp <- ggplot(data = recap_location) +
   labs(colour = "Heron Rookery", fill = "Heron Rookery", shape = "Heron Rookery") + 
   NULL
 
-sbf_open_window(6, 5)
+sbf_open_window(7.17, 5)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -179,7 +179,7 @@ gp <- ggplot(data = surv_location) +
   guides(x = guide_axis(angle = 45)) +
   NULL
 
-sbf_open_window(4, 4)
+sbf_open_window(3.48, 3.48)
 sbf_print(gp)
 
 sbf_save_plot(

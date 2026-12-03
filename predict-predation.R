@@ -31,7 +31,7 @@ gp <- ggplot(data = origin) +
   xlab("Origin") +
   NULL
 
-sbf_open_window(2, 2.5)
+sbf_open_window(3.48, 3)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -51,7 +51,7 @@ gp <- ggplot(data = source) +
   expand_limits(y = 0) +
   NULL
 
-sbf_open_window(2.5, 2.5)
+sbf_open_window(3.48, 3)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -75,7 +75,7 @@ gp <- ggplot(doy) +
   xlab("Release Day of Year") +
   NULL
 
-sbf_open_window(3)
+sbf_open_window(3.48, 3)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -91,9 +91,10 @@ gp <- ggplot(annual) +
   geom_pointrange(aes(x = annual, y = estimate, ymin = lower, ymax = upper)) +
   scale_y_predation() +
   xlab("Tagging Year") +
+  guides(x = guide_axis(angle = 45)) +
   NULL
 
-sbf_open_window(4.5, 3)
+sbf_open_window(3.48, 2.6)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -117,7 +118,7 @@ gp <- ggplot(species) +
   guides(x = guide_axis(angle = 45)) +
   NULL
 
-sbf_open_window(4.5, 3)
+sbf_open_window(3.48, 3.5)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -141,7 +142,7 @@ gp <- ggplot(distance) +
   xlab("Distance (km)") +
   NULL
 
-sbf_open_window(2, 2.5)
+sbf_open_window(3.48, 3)
 sbf_print(gp)
 
 sbf_save_plot(
@@ -191,7 +192,7 @@ gp <- ggplot(system) +
   theme(legend.position = "bottom") +
   NULL
 
-sbf_open_window(6)
+sbf_open_window(7.17, 5.5)
 sbf_print(gp)
 
 sbf_save_plot(
