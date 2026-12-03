@@ -25,7 +25,7 @@ doFuture::registerDoFuture()
 future::plan(future::multisession, workers = 4)
 doRNG::registerDoRNG()
 
-set_analysis_mode("report")
+set_analysis_mode("paper")
 options(mcmcderive.silent = TRUE)
 options(mb.dcjs = 0.1)
 
